@@ -1422,6 +1422,7 @@ module.exports = {
   parseDrawingOptions,
   CWClient,
   normalizeAssetResult,
+  visualAssetUrls,
   downloadAssetsLocally,
   printJson,
   _internals: {

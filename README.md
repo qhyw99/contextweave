@@ -1,41 +1,28 @@
-# contextweave
+# ContextWeave
 
-单仓多 Skill 仓库，使用 `skills/<skill-folder>/SKILL.md` 组织技能。
+ContextWeave gives AI agents tools for drawing scientific figures, software architecture diagrams and infographics. The Scientific Figure & Video skill routes a paper abstract, methods section or research outline to one of 14 interdisciplinary templates. It keeps the figure’s labels and relationships addressable as the host agent turns them into an animated explanation. [Scientific skill guide](skills/contextweave-scientific-figure/README.md)
 
-## 当前技能
+| Export | What you can do with it |
+| --- | --- |
+| SVG | Place a vector figure in a manuscript or reuse the structured SVG offline. |
+| Native PowerPoint `.pptx` | Edit slide shapes, labels and connectors in PowerPoint. |
+| Native Visio `.vsdx` | Continue editing the diagram in Visio. |
+| Host-rendered animated video | Present the figure as an H.264 `.mp4`, an offline interactive HTML walkthrough and synchronized `.srt` captions. |
 
-- `skills/interactive-infographic/SKILL.md`
-- `skills/interactive-architecture-diagram/SKILL.md`
-- `skills/contextweave-scientific-figure/SKILL.md`
+Install the scientific skill using either registry.
 
-## 目录结构
-
-```text
-contextweave/
-└── skills/
-    ├── interactive-infographic/
-    │   └── SKILL.md
-    ├── interactive-architecture-diagram/
-    │   └── SKILL.md
-    └── contextweave-scientific-figure/
-        └── SKILL.md
+```sh
+npx skills add qhyw99/contextweave --skill contextweave-scientific-figure
+clawhub install contextweave-scientific-figure
 ```
 
-## 使用方式
+With an existing SVG, the host agent can author a storyboard and build the offline player locally with Python. MP4 encoding adds a local browser and FFmpeg. An existing ContextWeave session can supply the source SVG. [Local video export](skills/contextweave-scientific-figure/references/ops/local-video-export.md)
 
-Skill 名以各自 `SKILL.md` 中 `name` 字段为准，对应安装示例：
+Other skills in this repository cover [software architecture](skills/interactive-architecture-diagram/SKILL.md) and [interactive infographics](skills/interactive-infographic/SKILL.md). Each package lives under `skills/<skill-name>/`. [MIT license](LICENSE)
 
-```bash
-npx skills add qhyw99/contextweave@interactive-infographic -g -y
-npx skills add qhyw99/contextweave@interactive-architecture-diagram -g -y
-npx skills add qhyw99/contextweave@contextweave-scientific-figure -g -y
-```
+## 中文简介
 
-## 约定
-
-- `@` 后的值对应 `skills/` 下子目录中的 Skill 名
-- 新增 Skill 时保持 `skills/<skill-name>/SKILL.md` 结构
-- 仓库可承载多个技能，按场景独立演进
+ContextWeave 科研配图与动画技能覆盖 14 类跨学科模板，可导出 SVG、原生 PPTX、原生 Visio 和本机生成的动画视频。提供已有 SVG 即可在本机编排分镜、预览离线 HTML、生成 SRT 字幕并编码 MP4。已有会话也可下载 SVG 后继续。上方两条命令任选其一即可安装。[科研技能入口](skills/contextweave-scientific-figure/SKILL.md)
 
 ## SkillHub 安全发布
 

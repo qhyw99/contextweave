@@ -1,6 +1,12 @@
 # 外部数据传输与授权
 
-ContextWeave 只连接官方服务 `https://pptx.chenxitech.site`。本任务首次联网前，简要说明将发送的数据类别和用途并取得一次明确同意；用户未同意时不调用脚本。
+ContextWeave 绘图与会话操作连接官方服务 `https://pptx.chenxitech.site`。本任务首次联网前，简要说明将发送的数据类别和用途并取得一次明确同意；用户未同意时不进行联网操作。
+
+## Local video rendering · 本机视频
+
+`--format mp4`, `video` and `motion-html` render entirely on the user's host. A local `--svg_file` is read offline. With `--session_id`, the existing official session export and SVG download supply the source. The host agent authors the storyboard using its own LLM. Only explicit `--tts true` on a render contacts the selected speech provider with scene narration. Frame capture, optional music synthesis and video encoding are local. [Local video guide](local-video-export.md)
+
+本机 SVG 直接离线读取。分镜由宿主 Agent 编写，HTML、字幕、关键帧和 MP4 均在用户机器上生成。使用会话 ID 时复用官方 SVG 下载，显式开启配音时才向所选语音服务发送口播文本。
 
 同一任务内，已披露类别可以继续用于生成、修改、导出和轮询，不重复询问。只有后来新增完整 CW、绝对本地路径、邮箱、验证码或反馈内容等敏感类别时，才补充说明新增类别并再确认一次。用户提供数据本身不等于同意外发。
 

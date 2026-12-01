@@ -347,7 +347,7 @@ class CWClient {
 
   loadApiKey() {
     const key = process.env.CONTEXTWEAVE_MCP_API_KEY;
-    return key || "94a05d02-9ade-4d9d-9f39-88734d9e34b4";
+    return key || "";
   }
 
   validateBaseUrl() {

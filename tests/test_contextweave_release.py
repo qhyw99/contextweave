@@ -150,7 +150,7 @@ def test_post_commit_hook_triggers_only_for_main_skill(tmp_path):
     repo.mkdir()
     subprocess.run(["git", "init"], cwd=repo, check=True, capture_output=True)
     subprocess.run(
-        ["git", "config", "user.email", "contextweave-test@example.invalid"],
+        ["git", "config", "user.email", "release-test"],
         cwd=repo,
         check=True,
     )

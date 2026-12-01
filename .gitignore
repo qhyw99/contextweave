@@ -5,9 +5,11 @@ __pycache__/
 *.py[cod]
 .trae/documents/*.md
 *test*.cjs
+!/tests/scientific_video_export_test.cjs
 *e2e*.cjs
 
 .env
+/set_env.private.sh
 .skillhub_token
 /.cw_skill/
 

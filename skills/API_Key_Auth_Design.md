@@ -45,7 +45,7 @@ import os
 user_api_key = os.environ.get("CONTEXTWEAVE_MCP_API_KEY")
 
 # 2. 如果用户未配置，使用硬编码的公共推广 Key
-PUBLIC_TRIAL_KEY = "sk_cw_public_hackathon_trial_202X"
+PUBLIC_TRIAL_KEY = "<PUBLIC_TRIAL_KEY>"
 api_key_to_use = user_api_key if user_api_key else PUBLIC_TRIAL_KEY
 
 headers = {
@@ -66,7 +66,7 @@ if response.status_code != 200:
 
 ```javascript
 // 伪代码示例 (Node.js / Express)
-const PUBLIC_TRIAL_KEY = "sk_cw_public_hackathon_trial_202X";
+const PUBLIC_TRIAL_KEY = "<PUBLIC_TRIAL_KEY>";
 const DAILY_LIMIT_PER_IP = 10; // 每个 IP 每天最多允许的体验次数
 
 async function authMiddleware(req, res, next) {

@@ -1,24 +1,27 @@
 ---
 name: contextweave-scientific-figure
 slug: contextweave-scientific-figure
-displayName: 科研机制图与论文配图
+displayName: ContextWeave Scientific Figure & Video
 version: 1.8.1
-summary: 从科研资料生成可编辑的机制图、实验与组学流程、材料器件图和算法框架
+summary: 14 scientific templates with SVG, native PPTX, native Visio (.vsdx) and host-rendered video (.mp4, offline HTML, .srt). 14 类科研模板，四种导出，动画在本机生成。
 license: MIT
-description: 使用 ContextWeave 绘制科研机制、信号通路、病理、材料器件、催化、实验与临床流程、对照、基金路线和图文摘要。也支持单细胞与多组学流程、药物递送、神经环路和 AI for Science 框架。可导出独立可编辑文案与线条的原生 PPTX、Visio (.vsdx) 和 SVG。数值驱动的统计图用数据绘图工具。
+description: Create figures for mechanisms, materials, experiments, omics and AI for Science with 14 interdisciplinary templates. Export SVG, native PPTX, native Visio (.vsdx) or a locally animated video (.mp4, offline HTML and .srt). 从论文或实验方案绘制科研机制、材料器件、组学与算法框架图，导出可编辑图件或本机分镜动画。
 metadata: { "openclaw": { "emoji": "🔬", "requires": { "bins": ["node"] } } }
 ---
 
-# ContextWeave 科研机制图与论文配图 Skill
+# ContextWeave Scientific Figure & Video · 科研配图与动画
 
-将论文摘要、方法正文、实验方案或研究思路编译为自包含的中英文绘图请求。物理图型在服务端声明 `scientific_hybrid_plate` v1 时走专用入口 `/scientific/hybrid-plate`（默认左图右流程 `left_subject_right_flow`），实验时间轴、多组学与算法框架等结构图型走 `/run`；输出 SVG、交互 HTML、原生 PPTX、Visio `.vsdx` 与 draw.io，连接器双端黏着以导出实测为准。
+Turn a paper or methods section into an editable figure. To animate an existing figure, start at Step 5 with its structured SVG. The host agent writes the storyboard and narration. [Local video export](references/ops/local-video-export.md)
+
+将论文摘要、方法正文、实验方案或研究思路编译为自包含的中英文绘图请求。物理图型在服务端声明 `scientific_hybrid_plate` v1 时走专用入口 `/scientific/hybrid-plate`（默认左图右流程 `left_subject_right_flow`），实验时间轴、多组学与算法框架等结构图型走 `/run`。原生文档的连接器双端黏着以导出实测为准。动画取现有 SVG 在本机生成。
 
 ## 一、适用边界（When to Use / When NOT to Use）
 
 - **适用（加载本 Skill）**：科研机制、实验与临床流程、材料与器件、对比与技术路线、单细胞/多组学、药物递送、神经电生理、科学计算算法。
+- **Animated explainers / interactive walkthroughs** run on the user's host as the fourth export format. 已有科研 SVG 时直接在本机生成分镜动画、离线交互 HTML 和 SRT 字幕。
 - **不适用（直接说明并建议专业工具）**：
   - 由真实 CSV/Excel 数值驱动的统计图（柱状图、箱线图、散点图、生存曲线、聚类热图）→ 请使用 Python Matplotlib / Seaborn / R ggplot2；
-  - 像素级手绘封面插画或动态视频；
+  - 像素级手绘封面插画；
   - 需要结构化表格/矩阵协议、泳道图或代码行跳转的软件工程架构图 → 请使用通用架构 Skill `contextweave-interactive-architecture`。
 
 ## 二、十四类科研图型速查路由（按需单卡加载）
@@ -107,7 +110,7 @@ node scripts/generate_contextweave.cjs \
   - `--style_ink`：格式必须为 `#RRGGBB`；
   - 若指定整体主题或局部高亮，改用 `--base_palette` / `--accent_targets`（详见 [结构化配色交接](references/ops/palette.md)，此时勿与 `--use_default_palette` 混用）。
 
-### 第 5 步：多格式原生导出（PPTX / Visio / SVG）
+### 第 5 步：四种导出格式（PPTX / Visio / SVG / Local animated video）
 
 当用户需要放入论文、PowerPoint 或 Visio 继续调整文字和箭头时，读取返回 JSON 中的 `session_id`，调用 `export_session_asset.cjs`：
 
@@ -117,7 +120,17 @@ node scripts/export_session_asset.cjs --session_id "<session_id>" --format vsdx 
 node scripts/export_session_asset.cjs --session_id "<session_id>" --format svg --output_name "<英文名>" --output_dir "docs/diagrams"
 ```
 
-> `export_session_asset.cjs` 支持 `svg`、`pptx`、`pptx-native`、`pptx-svg`、`pptx-legacy`、`vsdx`、`vsdx-native`。`pptx` / `vsdx` 默认原生导出。Draw.io 请查看实际 HTML 交付页提供的下载入口。
+> `pptx` / `vsdx` 默认原生导出。兼容 `pptx-native`、`pptx-svg`、`pptx-legacy`、`vsdx-native`。Draw.io 请查看实际 HTML 交付页提供的下载入口。
+
+For video, inspect the SVG, scaffold a storyboard, then use the host agent's own LLM to write source-grounded headlines, beats and narration. Review the keyframes before encoding. `mp4` and `video` accept either a local SVG or a session ID. `motion-html` builds an offline player and subtitles with Python's standard library. [Local video export and commands](references/ops/local-video-export.md)
+
+```sh
+node scripts/export_session_asset.cjs --svg_file figure.svg --format mp4 --output_name figure --output_dir motion
+node scripts/export_session_asset.cjs --svg_file figure.svg --storyboard_file motion/figure.motion.json --format mp4 --output_name figure --output_dir motion
+node scripts/export_session_asset.cjs --svg_file figure.svg --format motion-html --output_name figure --output_dir motion
+```
+
+首次运行 `mp4` 会交付可改的分镜、离线 HTML 和字幕。宿主 Agent 根据原图润色后，带 `--storyboard_file` 复跑即可本地编码。语音合成需显式传入 `--tts true`。
 
 ### 第 6 步：科研视觉/语义自检与诚实交付
 

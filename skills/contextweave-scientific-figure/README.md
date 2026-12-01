@@ -1,60 +1,56 @@
-# ContextWeave 科研机制图与论文配图 Skill (`v1.8.1`)
+# ContextWeave Scientific Figure & Video
 
-> 科研 Skill 版本 `1.8.1`，匹配现网客户端协议 `X-Skill-Version >= 1.8.0`。
->
-> 面向科研作者的绘图 Skill。将论文原文或研究思路路由到 14 张跨学科模板之一，使用可编辑标签、箭头和按需局部配图，导出 PowerPoint (`.pptx`)、Visio (`.vsdx`) 和 SVG。
+Turn a paper abstract, methods section or research outline into an editable figure. The host agent selects one of 14 scientific templates and preserves the relationships stated in the source. It can also turn a structured SVG you already have into a narrated or silent walkthrough. Skill version **1.8.1**. [Authoring and routing instructions](SKILL.md)
 
-## 为什么做这个独立科研 Skill？
-
-| 常见痛点 | 传统拖拽 SaaS / 纯生图工具 | ContextWeave 科研专属 Skill |
+| Export format | Deliverable | Editing or playback |
 | --- | --- | --- |
-| **导出后继续编辑** | 图片可以排版，文字位置与连线通常需要在源工具修改 | 在原生 PPTX/Visio 里编辑文字和形状；导出后抽查连接器的实际黏着 |
-| **跨学科绘图** | 依赖逐题选择图元和构图 | 14 张卡覆盖生物医学、材料能源、组学、神经与计算领域，按场景给语义规范与画幅 |
-| **从原文生成请求** | 每题需自行编排关系和布局要求 | 抽取所用模板的必填信息，把原文关系与证据写入自包含请求 |
+| SVG | `.svg` | Vector artwork with addressable nodes, edge labels and annotations for papers or local animation. |
+| Native PowerPoint | `.pptx` | Edit labels, shapes and connectors in slides. Verify connector attachment in the exported file. |
+| Native Visio | `.vsdx` | Edit the native diagram in Visio. |
+| Local host-rendered video | `.mp4`, offline HTML, `.srt` | Present the mechanism as an animation, explore it by chapter or import synchronized captions. MP4 export also supplies a cover, keyframes and a contact sheet. |
 
-## 14 类科研图型
+## Install
 
-1. **SF-01 细胞内机制与细胞器过程图**：单枚大细胞剖面主场，膜内外/胞质/核区室清晰落位。
-2. **SF-02 跨膜信号通路与分支调控图**：上膜-中质-下核或竖膜分流，显式区分激活箭头与抑制 T 型端。
-3. **SF-03 组织病理演进与双结局对比图**：连续纵剖面承载病程 + 独立横断面局部图对照双结局。
-4. **SF-04 细胞互作与免疫突触调控图**：双细胞接触界面（如 CAR-T/肿瘤、免疫微环境）+ 检查点支路。
-5. **SF-05 分子复合体与双通路分流图**：左 3D 分子核心（如 CRISPR-Cas9）+ 右双修复/调控并行分支。
-6. **SF-06 材料多尺度结构与器件原理图**：凝胶切块/固态电池/钙钛矿多层剖面 → 微观机理 → 性能结论汇合。
-7. **SF-07 电催化/光催化界面反应选择性图**：晶格/双电层/能带界面 + 电荷转移 + 多产物分流。
-8. **SF-08 体内外实验设计与动物造模流程**：分阶段给药时间轴、样本取材检测或 CONSORT/PRISMA 队列流。
-9. **SF-09 对照组 vs 处理组对比机制图**：WT vs KO / 未钝化 vs 分子钝化双轨平行对照。
-10. **SF-10 Graphical Abstract 与基金技术路线图**：三段式图文摘要总览（开配图）或国自然技术路线框图（关配图保秩序）。
-11. **SF-11 单细胞与多组学**：从供体及样本到配对定位、富集和验证，默认 `scientific_omics`。
-12. **SF-12 纳米载体递送**：从载药与屏障到组织分布、释放与 PK/PD。
-13. **SF-13 神经环路**：从 Glu/GABA 投射和干预到电生理、钙成像与行为读出。
-14. **SF-14 AI for Science**：多模态张量、网络与物理约束、训练与推理路径，默认关闭配图。
+Choose either installer. Node is the only required binary for the core skill.
 
-## 快速开始
+```sh
+npx skills add qhyw99/contextweave --skill contextweave-scientific-figure
+clawhub install contextweave-scientific-figure
+```
 
-在支持 Skill 的 Agent（如 Claude Code、Codex、WorkBuddy、OpenClaw 等）安装本目录后，只需直接把题目和原文发给 Agent：
+## Choose a scientific template
 
-- **示例 1（生物信号通路）**：「用科研配图 Skill 画一张骨骼肌胰岛素受体信号分流图，原文如下：【粘贴段落】」
-- **示例 2（材料与器件）**：「帮我画双网络水凝胶抵抗裂纹扩展的机理图，左边要有切块剖面，右边两条机制汇入抗裂结论：【粘贴段落】」
-- **示例 3（实验设计流程）**：「根据以下小鼠造模、给药分组和行为学/病理取材时间安排，生成一张 16:9 的实验设计流程图，并导出原生 PPTX：【粘贴段落】」
+| Cards | Figures |
+| --- | --- |
+| SF-01–05 | Intracellular mechanisms, signaling, tissue progression, cell interactions and molecular branching |
+| SF-06–10 | Materials and devices, catalytic interfaces, experimental or cohort workflows, controlled comparisons and graphical abstracts |
+| SF-11–14 | Single-cell and multi-omics workflows, drug delivery, neural circuits and AI for Science |
 
-## 目录结构
+Physical scenes negotiate the scientific hybrid-plate service. Experimental timelines, omics pipelines and algorithm diagrams use the structural route. Both types retain their SVG node and edge IDs for local animation. [Template catalog](references/templates/catalog.json) · [Scientific layout contract](references/ops/scientific-layout.md)
 
-- [SKILL.md](SKILL.md)：科研主路由与执行步骤
-- `_meta.json`：Skill 元数据
-- `references/scientific-qa-and-palettes.md`：画幅、学术墨色、色盲友好配色与原生导出核验规范
-- [领域知识包](references/domain-knowledge-pack.md)：投稿尺寸、领域规范和标书证据，按题材阅读
-- [模板目录](references/templates/catalog.json)：SF-01–SF-14 的独立模板与默认 CLI 选项
-- 显式物理构图（物理图默认 `left_subject_right_flow` 走 `/scientific/hybrid-plate`，结构图走 `/run`）和原生 PPTX/Visio 连接器导出由服务 `/capabilities` 能力声明自动协商。详见[科研构图契约](references/ops/scientific-layout.md)
-- `references/ops/`：外部数据授权、续改导出、备注、配色与异常恢复说明
-- `scripts/`：ContextWeave v1.8.1 官方 Node.js 执行脚本
+## Animate an existing SVG
 
----
+Run these commands from the installed skill directory. The first creates an editable draft, a playable offline HTML file and subtitles using Python 3.10+ and its standard library. Ask the host agent to edit the draft against the figure. The second command renders that storyboard at 1920 × 1080.
 
-## 科研图型「许愿池」与模板共建邀请
+```sh
+node scripts/export_session_asset.cjs --svg_file figure.svg --format mp4 --output_name figure --output_dir motion --platform_preset x-16x9
+node scripts/export_session_asset.cjs --svg_file figure.svg --storyboard_file motion/figure.motion.json --format mp4 --output_name figure --output_dir motion --platform_preset x-16x9
+```
 
-科研绘图细分场景极多（神经电生理、类器官培养、微生物合成通路、单细胞多组学整合、化工反应釜工艺、临床诊疗路径……），单靠团队闭门造车很难覆盖所有课题组的高频图型。我们诚邀一线科研用户和开源作者一起共建这套科研图型库：
+MP4 and PNG keyframes use local Python, Pillow, Playwright, Chromium or Edge, and FFmpeg. Check the host first. The pip command supplies FFmpeg for hosts that need it. Install Playwright Chromium if the host has no supported browser.
 
-- **如果你不会写提示词（科研用户许愿）**：欢迎提交 **「许愿图型名称 + 1 张参考文献公开构图描述或结构说明 + 1 段脱敏机理文本」**。团队每周筛选高频刚需场景免费跑出成图与原生 PPTX/Visio，反哺沉淀为新的 `SF-xx` 内置模板并保留贡献者署名。
-- **如果你已有成熟的图型蓝图（共建投稿）**：参考 `references/templates/` 任一模板卡的 7 段结构提交 PR / 模板卡草案（只需遵守“严禁抄袭非商用许可项目、底图与文字/连线解耦、不写硬编码坐标、真实溯源”四项原则即可合入）。
+```sh
+node scripts/export_session_asset.cjs --video_stage check
+python -m pip install playwright pillow imageio-ffmpeg
+python -m playwright install chromium
+```
 
-> **合规声明**：本 Skill 仅向官方服务 `https://pptx.chenxitech.site` 传输当前任务所需绘图请求（每次新任务首次联网前须经用户确认）；所有模板卡均由 ContextWeave 团队依据解耦管线原创编写。
+Storyboarding uses the host agent's own LLM. The player, keyframes, audio mixing and video encoding run locally with zero ContextWeave video-generation requests. With `--session_id` the existing export service supplies the SVG. With `--svg_file` the exporter reads it from disk. Passing `--tts true` sends narration to the selected speech provider. [Video workflow and options](references/ops/local-video-export.md) · [Storyboard schema](references/video-storyboard-schema.md)
+
+## 中文简介
+
+科研配图与动画技能覆盖 14 类跨学科模板，导出 SVG、原生 PPTX、原生 Visio 和本机动画视频。需要新图时，将原文与图意交给宿主 Agent。首次连接官方绘图服务前按任务说明数据用途并取得授权。[外部数据传输与授权](references/ops/external-data-consent.md)
+
+已有 SVG 时，运行上方命令生成分镜初稿，由宿主 Agent 根据图中节点、边和证据补写标题、节拍与口播。Python 标准库即可生成离线 HTML 与 SRT。需要 MP4 时再安装本机渲染依赖，可先验收关键帧，再编码成片。[本机视频指南](references/ops/local-video-export.md) · [科研视觉自检](references/scientific-qa-and-palettes.md)
+
+欢迎提交新的图型需求或模板卡。请附公开构图描述和脱敏研究文本，已有蓝图可参照模板卡的七段结构编写。[领域知识包](references/domain-knowledge-pack.md) · [模板目录](references/templates/catalog.json)
