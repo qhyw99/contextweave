@@ -6,6 +6,7 @@
 
 - `skills/interactive-infographic/SKILL.md`
 - `skills/interactive-architecture-diagram/SKILL.md`
+- `skills/contextweave-scientific-figure/SKILL.md`
 
 ## 目录结构
 
@@ -14,7 +15,9 @@ contextweave/
 └── skills/
     ├── interactive-infographic/
     │   └── SKILL.md
-    └── interactive-architecture-diagram/
+    ├── interactive-architecture-diagram/
+    │   └── SKILL.md
+    └── contextweave-scientific-figure/
         └── SKILL.md
 ```
 
@@ -25,6 +28,7 @@ Skill 名以各自 `SKILL.md` 中 `name` 字段为准，对应安装示例：
 ```bash
 npx skills add qhyw99/contextweave@interactive-infographic -g -y
 npx skills add qhyw99/contextweave@interactive-architecture-diagram -g -y
+npx skills add qhyw99/contextweave@contextweave-scientific-figure -g -y
 ```
 
 ## 约定
