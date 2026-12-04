@@ -67,7 +67,7 @@ Turn a paper or methods section into an editable figure. To animate an existing 
 
 1. 抽出模板卡中列出的“必填科学槽位”，按模板的“CW 自包含请求编译模板”组合成 **50–5000 字符** 的请求正文（中文语境默认中文标签，保留公认英文缩写与完整化学式/离子电荷，如 `PS`、`GLUT4`、`Fe³⁺`、`CO₂`）。
 2. **五条内容红线**：
-   - 禁写像素坐标、字体 pt 数值或 CSS/Hex 色值进 `# Request`（配色请用 `--style_ink`、`--base_palette` 或 `--accent_targets`）；
+   - 禁写像素坐标、字体 pt 数值、画布百分比占比（如 `左 42%`、`2%–44%`）或 CSS/Hex 色值进 `# Request`（版式由构图参数控制，配色请用 `--style_ink`、`--base_palette` 或 `--accent_targets`）；解剖/物理层次与材质关系照实正面描写即可，无需刻意强改冷色调或堆砌否定词黑名单；
    - 禁在正文里要求生成 `Figure 1:`、`图 1` 等固定图号（图号由论文排版添加）；
    - 必须显式区分**激活箭头（实线箭头）**与**抑制端（T 型阻断端）**，不要笼统写成“影响/调控”；
    - 说明“插画底图与局部图元只负责物理形态与结构，不烘烤文字和箭头，中文/英文标签与有向连线保持单独可编辑”；
@@ -139,7 +139,7 @@ node scripts/export_session_asset.cjs --svg_file figure.svg --format motion-html
 2. 严格区分交付状态：
    - **已验收（formal/accepted）**：直接交付本地 `.html` / `.svg` / `.pptx` / `.vsdx` / `.cw` 路径与一句话逻辑总结；
    - **可查看草稿（draft）**：照实交付草稿路径并说明具体警告/待调整项，绝不改称为正式验收图；
-   - **未生成可用产物**：简述实际失败原因，按需引导恢复或反馈，不伪造链接或 `session_id`。
+   - **未生成可用产物**：简述实际失败原因，按需引导恢复或反馈，不伪造链接或 `session_id`；若返回 `SCIENTIFIC_UPSTREAM_FAILED`（尤其是 `moderation_blocked` / `moderation_stage: "output"`），照实说明失败阶段、已自动退额及可选恢复路径，详见 [异常恢复](references/ops/error-recovery.md)。
 3. 如需验收原生编辑，抽查文本改字与连接器跟随，或用 XML 分别统计可编辑形状、图像和有效的双端黏着点。未验证的编辑或黏着能力按实际状态交付。
 
 ## 四、进阶维护、备注与异常恢复（按需读取）

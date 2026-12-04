@@ -27,6 +27,8 @@ CLI 先读取 `GET /capabilities` 的 `co_design.scientific_hybrid_plate`。旧�
 
 回执的 `scientific_hybrid_plate` 记录请求和实际构图、硬门禁、软惩罚、兜底及底图生成次数。正式图使用 `accepted / final`。带警告图和 split-column 使用 `draft`。专用入口预留 2 次额度，失败和草稿按回执规则退还。
 
+当上游失败返回 `SCIENTIFIC_UPSTREAM_FAILED`（HTTP 502）时，`scientific_hybrid_plate` 与会话审计额外保留脱敏诊断字段：`failed_role`（`author` / `backdrop` / `vlm_grounding` / `sprite_sheet`）、`upstream_error_type`、`upstream_status`、`upstream_error_code`、`upstream_request_id`、`moderation_stage`（`input` / `output` / `unknown`）、`moderation_categories` 及 `upstream_elapsed_ms`。
+
 `generate_contextweave.cjs` 自动保存 HTML、SVG 与可选 CW。需要原生文件时，使用同一 `session_id`。
 
 ~~~powershell

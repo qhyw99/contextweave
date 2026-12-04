@@ -15,6 +15,7 @@
 | `SESSION_INVALID_OR_EXPIRED` | 重建会话，再回放当前意图 |
 | `AUTH_ERROR` | 校验内置凭据与配置后重试；不要向用户索要 API Key |
 | `API_ERROR` | 没有权威回执的瞬时网络错误与 5xx 才自动退避；已有终态回执时直接处理该结果，不再次生成 |
+| `SCIENTIFIC_UPSTREAM_FAILED` | 见下方“科研专用入口上游失败”：若为 `moderation_blocked`（`output`），不原样复用同 `request_id` 重试；若为无状态码瞬断，服务端已自动做 1 次连接重试，仍失败则留存诊断 ID |
 | `PROXY_ERROR` | 检查 `HTTPS_PROXY` / `HTTP_PROXY`；目标应直连时，由部署方将目标域名加入 `NO_PROXY`。代理配置、认证和 4xx 拒绝不会自动重试 |
 | `OUTDATED_SKILL` | 停止重试，按“Skill 版本升级”处理 |
 | `WAITING_FOR_EXPERT_PROCESSING` | 告知用户仍在处理，并主动轮询结果 |
@@ -29,6 +30,16 @@
 下载失败时说明文件尚未保存到本地，并保留回执找回入口；使用 `query_request.cjs` 查询原请求不会重新生成或扣次。凭据沿用本机已存配置或回执日志，不放进链接、聊天或请求正文。分片只有完整校验并合并后才称为完整内容，部分下载仍须说明缺失。
 
 明确终态失败不重复发送同号请求来“修复”：同号仅回放。继续生成需新请求；同一工作流只有 `recovery.actions` 允许且预算仍有效时，才携带返回的 session 和 `--co_design_revision` 续改。工作流已结束时按恢复指引新建，不能重置旧预算。取消后只呈现已有内容，不为补齐结果启动新调用。无生成内容时按实际错误说明“尚未生成”，不要把提交材料当成结果。
+
+### 科研专用入口上游失败（`SCIENTIFIC_UPSTREAM_FAILED`）
+
+专用入口 `/scientific/hybrid-plate` 返回 `SCIENTIFIC_UPSTREAM_FAILED`（HTTP 502）时，已自动退还预占的 2 次额度（`receipt.quota.status == "refunded"`），先核对返回体中的 `scientific_hybrid_plate` 诊断字段：
+
+- **上游审核拦截（`upstream_error_code == "moderation_blocked"`）**：
+  - 当 `moderation_stage == "output"` 时，表示正常科普描述在生成图像结果后被上游输出安全分类器概率性拦截，并非提示词明显违规；
+  - 不要复用同 `request_id` 盲目重试，也不要单靠把画面改成冷色调硬赌（实测冷色改写仍可能被 `output` 拦截）；
+  - 照实告知用户失败阶段、未扣费以及 `run_id` / `receipt.id` / `upstream_request_id`；如需继续，经用户同意后可发起新请求（调整剖面切角或物理呈现结构），或传 `--enable_illustrations false` 改走纯矢量结构图交付。
+- **网络或连接瞬断（`upstream_status == null`）**：服务端已对纯连接异常做过 1 次有界重试；若仍失败，留存 `run_id`、`receipt.id`、`failed_role`、`upstream_error_type` 与 `upstream_elapsed_ms` 供排查。
 
 ## 2. Skill 版本升级
 
