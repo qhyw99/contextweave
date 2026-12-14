@@ -54,6 +54,14 @@ Turn a paper or methods section into an editable figure. To animate an existing 
 3. **严格溯源锁**：**禁止脑补原文未提及的蛋白、受体、药物、材料层数、样本数（`n=`）或实验结论。** 原文有歧义或缺失关键因果端点时再追问，不擅自捏造。
 4. **先识别证据身份**。对有歧义的关键边记原文段落/图表、测量对象和证据级别。假设、相关和干预验证分别使用图例；无实测时用文字框表达分析和预期验证。
 
+### 生医机制图的简报、预览与修订
+
+读完原材料后，用一两句话与用户对齐核心论点、必须保留的证据和可以简化的细节。记录用户偏好的平面、立体或自动风格，以及阅读顺序、构图和画幅。画幅可选 `auto`、`16:9`、`4:3`、`3:2`、`1:1` 或 `3:4`。按第 4 步的发送授权整理自足的短简报，保留观察结果与推测的区别。采用此流程的生医图完成后直接进入交付核查，其他图型从下节继续。
+
+- 直接成图时调用 `node scripts/generate_contextweave.cjs --bio_scene fast --input_file brief.txt --style flat_2d --aspect_ratio 16:9 --output_dir out`。立体风格用 `editorial_3d`，偏好可留作 `auto`。脚本先查询服务能力。服务未开放时告知用户；原有科研模板仍按下节选择。
+- 需要先看方案时，将 `fast` 改为 `plan`。向用户展示中文预览卡，得到确认后调用 `--bio_scene render --plan_id ID`。确认时的微调可通过 `--user_request` 一并提交。
+- 修改成图时调用 `--bio_scene revise --session_id ID --user_request "修改要求"`。保存返回的新会话编号及 HTML。对每个所需格式运行 `node scripts/export_session_asset.cjs --session_id ID --format svg|pptx|vsdx|drawio --output_dir out`，每次选择一种格式。
+
 ### 第 2 步：图型路由与最小澄清
 
 1. 对照第 2 节路由表选定 1 份模板卡并读取其 `模板画像`（`When to Use` 与 `Avoid`）。

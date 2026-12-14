@@ -20,7 +20,7 @@ const ENGINE = path.join(__dirname, "render_motion_video.py");
 const HELP = [
   "Export a ContextWeave scientific figure or render its motion storyboard locally.",
   "",
-  "node scripts/export_session_asset.cjs --session_id ID --format svg|vsdx|vsdx-native|pptx|pptx-native|pptx-svg|pptx-legacy",
+  "node scripts/export_session_asset.cjs --session_id ID --format svg|drawio|vsdx|vsdx-native|pptx|pptx-native|pptx-svg|pptx-legacy",
   "node scripts/export_session_asset.cjs (--svg_file FILE | --session_id ID) --format motion-html|video|mp4",
   "node scripts/export_session_asset.cjs --video_stage check",
   "",
@@ -40,7 +40,8 @@ const HELP = [
   "Local overrides: CW_PYTHON, CW_BROWSER_PATH, CW_FFMPEG_PATH. See references/ops/local-video-export.md.",
 ].join("\n");
 
-function resolveFormat(formatName) {
+function resolveFormat(formatName, capabilities) {
+  if (formatName === "drawio" && capabilities?.bio_scene?.formats?.includes("drawio")) return "drawio";
   return Object.hasOwn(FORMAT_MAP, formatName) ? FORMAT_MAP[formatName] : null;
 }
 
@@ -281,7 +282,12 @@ async function main() {
   const name = args["--format"] || args["-f"] || (args["--video_stage"] ? "video" : null);
   const outputName = args["--output_name"] || args["-n"];
   const outputDir = args["--output_dir"] || args["-o"];
-  const format = resolveFormat(name);
+  let capabilities;
+  if (sessionId && name === "drawio") {
+    const { CWClient } = require("./cw_client.cjs");
+    capabilities = await new CWClient({ skillVersion: args["--skill-version"] }).getCapabilities();
+  }
+  const format = resolveFormat(name, capabilities);
   let result;
   if (format?.startsWith("local-")) {
     try { result = await localExport(args, format, sessionId, outputName, outputDir); }
