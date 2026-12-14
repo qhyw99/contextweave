@@ -71,6 +71,9 @@ async function main(argv = process.argv.slice(2), Client = CWClient) {
   const args = parseArgs(argv);
   if (args["--help"] || args["-h"]) {
     console.log(`Usage: node scripts/generate_contextweave.cjs --input_file <file> [options]
+  --bio_scene fast|plan|render|revise   Biomedical brief, confirmed plan, or existing session
+  --style STYLE --composition CHOICE --aspect_ratio RATIO  Negotiated preferences
+  --plan_id ID | --session_id ID     Render a plan or revise an existing figure
   --user_request <text>             Supply the generation request directly
   --authoring_file <model>           Compile a structured authoring model
   --scientific_template SF-01..SF-14  Select a scientific routing card
@@ -81,6 +84,19 @@ async function main(argv = process.argv.slice(2), Client = CWClient) {
   --include_source true|false       Include downloadable CW (default true)
   --skill-version <version>         Override the packaged protocol version
   --output_dir <dir> --output_name <name>`);
+    return;
+  }
+  if (args["--bio_scene"]) {
+    const client = new Client({ skillVersion: args["--skill-version"] });
+    const mode = args["--bio_scene"];
+    const result = await require("./bio_scene.cjs").runBioScene(client, mode, args);
+    if (result.status === "ok" && mode !== "plan") {
+      result.output_name = args["--output_name"] || args["-n"];
+      result.output_dir = args["--output_dir"] || args["-o"];
+      await downloadAssetsLocally(result, client);
+    }
+    printJson(result);
+    if (result.status === "error") process.exitCode = 1;
     return;
   }
   const budget = args["--max_backdrop_generations"] ?? "1";

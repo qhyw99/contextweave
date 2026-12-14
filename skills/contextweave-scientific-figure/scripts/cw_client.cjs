@@ -615,7 +615,7 @@ class CWClient {
       return baseUrlError;
     }
     const body = { ...payload };
-    if (this.editorProtocol && endpoint !== scientificRouting.endpoint) {
+    if (this.editorProtocol && endpoint !== scientificRouting.endpoint && !endpoint.startsWith("/scientific/bio-scene")) {
       body.editor_protocol = this.editorProtocol;
     }
 
@@ -1313,6 +1313,13 @@ async function downloadAssetsLocally(result, client = null, receiptToken = null)
       if (!Array.isArray(result.warnings)) result.warnings = [];
       result.warnings.push(`PPTX 资源下载失败：${err && err.isProxyError ? safeProxyErrorMessage(err) : String(err.message || err)}`);
     }
+  }
+
+  if (result.format === "drawio" && result.download_url) {
+    const dest = path.join(targetDir, outputName + ".drawio");
+    const request = visualAssetRequest(result.download_url, assetDownloadAuth(result, client, receiptToken));
+    await downloadFile(request.url, dest, request.headers);
+    result.saved_drawio_file = dest;
   }
 
   // Handle native Visio session exports. The backend returns the primary

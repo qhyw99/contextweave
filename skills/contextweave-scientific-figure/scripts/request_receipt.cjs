@@ -18,7 +18,8 @@ async function withRequestReceipt(client, endpoint, execute) {
   const invalid = client.validateBaseUrl();
   if (invalid) return invalid;
   const headers = client.headers();
-  if (!["/run", "/session/edit/browser", scientificEndpoint].includes(endpoint)) return execute(headers);
+  if (!["/run", "/session/edit/browser", scientificEndpoint].includes(endpoint) &&
+      !/^\/scientific\/bio-scene(?:\/(?:plan|render|revise))?$/.test(endpoint)) return execute(headers);
   const requestId = headers["X-Request-ID"];
   const token = crypto.randomBytes(32).toString("hex");
   headers["X-Request-Token"] = token;
